@@ -1,0 +1,58 @@
+/* Cấu hình chung */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6; /* Màu nền xám nhạt hiện đại */
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+    max-width: 1000px;
+}
+
+/* Header lung linh hơn */
+header {
+    background: linear-gradient(135deg, #6e8efb, #a777e3); /* Màu gradient xanh tím */
+    color: white;
+    padding: 60px 0;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+/* Card nội dung */
+.content-card {
+    background: white;
+    padding: 30px;
+    margin-top: -30px; /* Đẩy card lên trên header một chút */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+/* Nút bấm có hiệu ứng */
+button {
+    background-color: #6e8efb;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #a777e3;
+    transform: scale(1.05);
+}

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Khủng Long</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(90deg, #FF6B6B, #FFA07A, #FFD700, #4ECDC4, #667eea, #764ba2, #FF6B6B);
+            background-size: 200% 100%;
+            animation: gradientShift 8s linear infinite;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(90deg, #0f3460, #533483, #16213e, #1a1a2e, #0f3460, #533483, #16213e) !important;
+            background-size: 200% 100%;
+            animation: gradientShift 8s linear infinite;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .game-container {
+            background-color: #2a2a4e;
+            color: #e0e0e0;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.3);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .game-container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .game-info h2 {
+            color: #fff;
+        }
+
+        .game-info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+        }
+
+        body.dark-mode .score-board {
+            background-color: #1a1a2e;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-item h3 {
+            color: #667eea;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        body.dark-mode .score-item h3 {
+            color: #a8b5ff;
+        }
+
+        .score-item p {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        body.dark-mode .score-item p {
+            color: #fff;
+        }
+
+        #gameCanvas {
+            display: block;
+            margin: 0 auto;
+            background: #000;
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            cursor: none;
+        }
+
+        body.dark-mode #gameCanvas {
+            border-color: #a8b5ff;
+        }
+
+        .game-controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .game-controls button {
+            background-color: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .game-controls button:hover {
+            background-color: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .game-controls button:active {
+            transform: scale(0.95);
+        }
+
+        .game-status {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        body.dark-mode .game-status {
+            color: #a8b5ff;
+        }
+
+        .game-status.playing {
+            color: #4CAF50;
+        }
+
+        .game-status.gameover {
+            color: #FF6B6B;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: 2px solid white;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            cursor: pointer;
+            font-size: 28px;
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.15) rotate(20deg);
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.6);
+        }
+
+        footer {
+            background-color: rgba(0, 0, 0, 0.3);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .game-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        body.dark-mode .game-tabs {
+            border-bottom-color: #a8b5ff;
+        }
+
+        .game-tabs button {
+            padding: 12px 20px;
+            border: none;
+            background-color: transparent;
+            color: #667eea;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .game-tabs button {
+            color: #a8b5ff;
+        }
+
+        .game-tabs button.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+        }
+
+        body.dark-mode .game-tabs button.active {
+            border-bottom-color: #a8b5ff;
+            color: #a8b5ff;
+        }
+
+        .game-tabs button:hover {
+            color: #764ba2;
+        }
+
+        body.dark-mode .game-tabs button:hover {
+            color: #c9b3ff;
+        }
+
+        .game-content {
+            display: none;
+        }
+
+        .game-content.active {
+            display: block;
+        }
+
+        #ballCanvas {
+            display: block;
+            margin: 0 auto;
+            background: #000;
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark-mode #ballCanvas {
+            border-color: #a8b5ff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🦖 GAME KHỦNG LONG 🦖</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Trang Chủ</a>
+        <a href="gioi-thieu.html">Giới Thiệu</a>
+        <a href="game.html">Game</a>
+    </nav>
+
+    <div class="game-container">
+        <div class="game-info">
+            <h2 id="gameTitle">Giúp khủng long tránh chướng ngại vật!</h2>
+        </div>
+
+        <div class="game-tabs">
+            <button class="tab-btn active" data-game="dino">🦖 Khủng Long</button>
+            <button class="tab-btn" data-game="ball">⚽ Đá Bóng</button>
+        </div>
+
+        <!-- Game Khủng Long -->
+        <div class="game-content active" id="dino-game">
+            <div class="score-board">
+                <div class="score-item">
+                    <h3>Điểm Số</h3>
+                    <p id="score">0</p>
+                </div>
+                <div class="score-item">
+                    <h3>Cấp Độ</h3>
+                    <p id="level">1</p>
+                </div>
+                <div class="score-item">
+                    <h3>Tốc Độ</h3>
+                    <p id="speed">1.0x</p>
+                </div>
+            </div>
+
+            <canvas id="gameCanvas" width="800" height="300"></canvas>
+
+            <div class="game-controls">
+                <button id="startBtn">▶️ Bắt Đầu / Chơi Lại</button>
+            </div>
+
+            <div class="game-status" id="gameStatus">Nhấn "Bắt Đầu" để chơi</div>
+        </div>
+
+        <!-- Game Đá Bóng -->
+        <div class="game-content" id="ball-game">
+            <div class="score-board">
+                <div class="score-item">
+                    <h3>Điểm Số</h3>
+                    <p id="ballScore">0</p>
+                </div>
+                <div class="score-item">
+                    <h3>Mạng Sống</h3>
+                    <p id="ballLives">3</p>
+                </div>
+                <div class="score-item">
+                    <h3>Tầng</h3>
+                    <p id="ballLevel">1</p>
+                </div>
+            </div>
+
+            <canvas id="ballCanvas" width="800" height="400"></canvas>
+
+            <div class="game-controls">
+                <button id="ballStartBtn">▶️ Bắt Đầu / Chơi Lại</button>
+            </div>
+
+            <div class="game-status" id="ballStatus">Dùng ← → để di chuyển | Space để phát bóng</div>
+        </div>
+    </div>
+
+    <footer></footer>
+
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+
+    <script src="game-script.js"></script>
+    <script src="ball-game.js"></script>
+</body>
+</html>

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <title>Tính Lương Gross/Net</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --success-color: #27ae60;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --border-color: #ecf0f1;
+            --bg-light: #f8f9fa;
+            --danger-color: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+
+        #app {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+        }
+
+        #salary-from {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Salary Calculate Options */
+        #salary-calculate-options {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .list-salary {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .list-salary > div {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .list-salary > div:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .list-salary p {
+            color: var(--text-light);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .text-green {
+            color: var(--success-color);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* Input Salary Section */
+        .input-salary {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        .flex-lg-column {
+            flex-direction: column;
+        }
+
+        .gap-47px {
+            gap: 47px;
+        }
+
+        .w-50 {
+            width: 50%;
+        }
+
+        .mb-24 {
+            margin-bottom: 24px;
+        }
+
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+
+        .mb-12px {
+            margin-bottom: 12px;
+        }
+
+        .mb-14 {
+            margin-bottom: 14px;
+        }
+
+        .mb-6 {
+            margin-bottom: 6px;
+        }
+
+        .mb-0 {
+            margin-bottom: 0;
+        }
+
+        /* Label */
+        label {
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        label.other {
+            font-weight: 600;
+        }
+
+        label.title {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Input Data */
+        .input-data {
+            position: relative;
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0 12px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .input-data:focus-within {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .input-data .icon {
+            color: var(--text-light);
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .input-data input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 12px 8px;
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .input-data input::placeholder {
+            color: #bdc3c7;
+        }
+
+        .input-data .caption {
+            color: var(--text-light);
+            font-size: 12px;
+            margin-left: 8px;
+        }
+
+        .border-hover {
+            transition: box-shadow 0.3s ease;
+        }
+
+        .border-hover:focus {
+            box-shadow: inset 0 0 4px rgba(52, 152, 219, 0.2);
+        }
+
+        /* Bảo Hiểm Section */
+        .bao-hiem {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Radio Button */
+        .radio-inline {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .radio-inline input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .radio-inline span:not(.icon-radio) {
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .radio-inline .icon-radio {
+            position: absolute;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .radio-inline input[type="radio"]:checked ~ .icon-radio {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.5);
+        }
+
+        .radio-inline input[type="radio"]:checked ~ .icon-radio::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Region Section */
+        .region {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .region p {
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .region .small.new {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 12px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .region .small.new:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        .label-input {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Button Styles */
+        .text-center {
+            text-align: center;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-topcv-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary-hover:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-secondary-hover {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-secondary-hover:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn i {
+            font-size: 14px;
+        }
+
+        /* Align Items */
+        .align-items-center {
+            align-items: center;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .cvo-justify-between {
+            justify-content: space-between;
+        }
+
+        /* Result Section */
+        .result-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            margin-top: 30px;
+        }
+
+        .result-section h2 {
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-item .label {
+            font-weight: 500;
+        }
+
+        .result-item .value {
+            font-weight: 700;
+            color: var(--success-color);
+        }
+
+        .highlight {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid var(--success-color);
+            margin-top: 20px;
+        }
+
+        .highlight-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 16px;
+        }
+
+        .highlight-item .label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .highlight-item .value {
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--success-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .list-salary {
+                flex-direction: column;
+            }
+
+            .w-50 {
+                width: 100%;
+            }
+
+            .d-flex.gap-47px {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            #salary-from {
+                padding: 20px;
+            }
+
+            .text-center {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .bao-hiem .d-flex {
+                flex-direction: column;
+            }
+
+            .result-item {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <h1>💰 Tính Lương Gross - Net</h1>
+        <form action="" id="salary-from">
+            <div id="salary-calculate-options" class="mb-12px">
+                <div class="salary-calculate">
+                    <div class="d-flex list-salary">
+                        <div class="">
+                            <p class="mb-8">Lương cơ sở:</p>
+                            <span class="text-green" v-cloak>{{ formatNumber(salaryData.luongCoSo) }}đ</span>
+                        </div>
+                        <div class="">
+                            <p class="mb-8">Giảm trừ gia cảnh bản thân:</p>
+                            <span class="text-green" v-cloak>{{ formatNumber(salaryData.giamTruGiaCanhBanThan) }}đ</span>
+                        </div>
+                        <div class="">
+                            <p class="mb-8">Người phụ thuộc:</p>
+                            <span class="text-green" v-cloak>{{ formatNumber(salaryData.giamTruNguoiPhuThuoc) }}đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="input-salary mb-12px">
+                <div class="d-flex gap-47px mb-24">
+                    <div class="w-50 d-flex flex-lg-column">
+                        <label for="luong" class="mb-16 other">Thu Nhập:</label>
+                        <div class="input-data">
+                            <span class="icon">
+                                <i class="fa-solid fa-dollar-sign"></i>
+                            </span>
+                            <input class="border-hover" type="text" id="luong"
+                                v-model="formData.luong" @input="formatCurrency('luong')" name="luong" placeholder="Nhập lương">
+                            <span class="caption">(VNĐ)</span>
+                        </div>
+                    </div>
+                    <div class="w-50 d-flex flex-lg-column">
+                        <label for="nguoiPhuThuoc" class="mb-16 other">Số người phụ thuộc:</label>
+                        <div class="input-data">
+                            <span class="icon">
+                                <i class="fa-solid fa-user-group"></i>
+                            </span>
+                            <input class="border-hover" type="text" id="nguoiPhuThuoc" 
+                                v-model.number="formData.nguoiPhuThuoc" name="nguoiPhuThuoc" placeholder="0" @input="calculateDeductions">
+                            <span class="caption">(Người)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bao-hiem d-flex flex-lg-column mb-14">
+                    <label class="title mb-6" for="">Mức lương đóng bảo hiểm:</label>
+                    <div class="d-flex items-center gap-47px cvo-justify-between">
+                        <label class="radio-inline  mb-0">
+                            <input type="radio" v-model="formData.dongBaoHiem" value="trenChinhThuc" @change="calculateDeductions">
+                            <span>Trên lương chính thức</span>
+                            <span class="icon-radio"></span>
+                        </label>
+                        <div class="d-flex align-items-center ">
+                            <label class="radio-inline other">
+                                <input type="radio" v-model="formData.dongBaoHiem" value="khac" @change="calculateDeductions">
+                                <span class="icon-radio"></span>
+                                <span>Khác:</span>
+                            </label>
+                            <div class="input-data">
+                                <span class="icon">
+                                    <i class="fa-solid fa-dollar-sign"></i>
+                                </span>
+                                <input class="border-hover"
+                                    v-model="formData.luongDongBaoHiem" @input="formatCurrency('luongDongBaoHiem')" 
+                                    type="text" name="luongDongBaoHiem" placeholder="Nhập mức lương">
+                                <span class="caption">(VNĐ)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="region">
+                    <p class="mb-16 "><strong class="title">Vùng: </strong> <a href="#" class="small new"
+                            @click.prevent="showVungInfo">(Giải
+                            thích)</a>
+                    </p>
+                    <div class="label-input">
+                        <label class="radio-inline">
+                            <input type="radio" v-model.number="formData.vung" value="1" @change="calculateDeductions"> I
+                            <span class="icon-radio"></span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" v-model.number="formData.vung" value="2" @change="calculateDeductions"> II
+                            <span class="icon-radio"></span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" v-model.number="formData.vung" value="3" @change="calculateDeductions"> III
+                            <span class="icon-radio"></span>
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" v-model.number="formData.vung" value="4" @change="calculateDeductions"> IV
+                            <span class="icon-radio"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="text-center">
+            <button class="btn btn-topcv-primary btn-primary-hover"
+                @click.prevent="grossToNet">
+                GROSS <i class="fa-solid fa-arrow-right"></i> NET
+            </button>
+            <button class="btn btn-topcv-primary btn-secondary-hover"
+                @click.prevent="netToGross">
+                NET <i class="fa-solid fa-arrow-right"></i> GROSS
+            </button>
+        </div>
+
+        <!-- Result Section -->
+        <div v-if="result.show" class="result-section">
+            <h2>📊 Kết Quả Tính Toán</h2>
+            <div v-if="result.type === 'gross'">
+                <div class="result-item">
+                    <span class="label">Lương Gross:</span>
+                    <span class="value">{{ formatNumber(result.luongGross) }}đ</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Bảo hiểm xã hội (8%):</span>
+                    <span class="value">{{ formatNumber(result.bhxh) }}đ</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Bảo hiểm y tế (1.5%):</span>
+                    <span class="value">{{ formatNumber(result.bhyt) }}đ</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Bảo hiểm thất nghiệp (1%):</span>
+                    <span class="value">{{ formatNumber(result.bhtn) }}đ</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Tổng bảo hiểm:</span>
+                    <span class="value">{{ formatNumber(result.tongBaoHiem) }}đ</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Giảm trừ gia cảnh:</span>
+                    <span class="value">{{ formatNumber(result.giamTruGiaCanh) }}đ</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Thu nhập tính thuế:</span>
+                    <span class="value">{{ formatNumber(result.thuNhapTinhThue) }}đ</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Thuế TNCN (5% - 35%):</span>
+                    <span class="value">{{ formatNumber(result.thueThunhap) }}đ</span>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-item">
+                        <span class="label">💵 Vào tay (Net):</span>
+                        <span class="value">{{ formatNumber(result.luongNet) }}đ</span>
+                    </div>
+                </div>
+            </div>
+            <div v-else-if="result.type === 'net'">
+                <div class="result-item">
+                    <span class="label">Lương Net (Vào tay):</span>
+                    <span class="value">{{ formatNumber(result.luongNet) }}đ</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Bảo hiểm xã hội (8%):</span>
+                    <span class="value">{{ formatNumber(result.bhxh) }}đ</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Bảo hiểm y tế (1.5%):</span>
+                    <span class="value">{{ formatNumber(result.bhyt) }}đ</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Bảo hiểm thất nghiệp (1%):</span>
+                    <span class="value">{{ formatNumber(result.bhtn) }}đ</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Tổng bảo hiểm:</span>
+                    <span class="value">{{ formatNumber(result.tongBaoHiem) }}đ</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Thuế TNCN:</span>
+                    <span class="value">{{ formatNumber(result.thueThunhap) }}đ</span>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-item">
+                        <span class="label">💼 Lương Gross:</span>
+                        <span class="value">{{ formatNumber(result.luongGross) }}đ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    formData: {
+                        luong: '',
+                        nguoiPhuThuoc: 0,
+                        dongBaoHiem: 'trenChinhThuc',
+                        luongDongBaoHiem: '',
+                        vung: 1
+                    },
+                    salaryData: {
+                        luongCoSo: 1490000,
+                        giamTruGiaCanhBanThan: 11000000,
+                        giamTruNguoiPhuThuoc: 4400000
+                    },
+                    result: {
+                        show: false,
+                        type: '', // 'gross' hoặc 'net'
+                        luongGross: 0,
+                        luongNet: 0,
+                        bhxh: 0,
+                        bhyt: 0,
+                        bhtn: 0,
+                        tongBaoHiem: 0,
+                        giamTruGiaCanh: 0,
+                        thuNhapTinhThue: 0,
+                        thueThunhap: 0
+                    }
+                }
+            },
+            methods: {
+                formatNumber(num) {
+                    return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                },
+                formatCurrency(field) {
+                    let value = this.formData[field];
+                    value = value.toString().replace(/[^\d]/g, '');
+                    this.formData[field] = value ? parseInt(value).toLocaleString('vi-VN') : '';
+                },
+                getActualValue(field) {
+                    let value = this.formData[field];
+                    return parseInt(value.toString().replace(/[^\d]/g, '')) || 0;
+                },
+                calculateDeductions() {
+                    // Cập nhật giảm trừ dựa trên vùng và số người phụ thuộc
+                    const giaReduceNguoiPhuThuoc = 4400000 * this.formData.nguoiPhuThuoc;
+                    this.salaryData.giamTruNguoiPhuThuoc = giaReduceNguoiPhuThuoc;
+                },
+                grossToNet() {
+                    const luongGross = this.getActualValue('luong');
+                    
+                    if (luongGross <= 0) {
+                        alert('Vui lòng nhập lương Gross!');
+                        return;
+                    }
+
+                    // Xác định mức lương đóng BHXH
+                    let luongDongBH = luongGross;
+                    if (this.formData.dongBaoHiem === 'khac') {
+                        luongDongBH = this.getActualValue('luongDongBaoHiem');
+                    }
+
+                    // Tính bảo hiểm
+                    const bhxh = luongDongBH * 0.08;
+                    const bhyt = luongDongBH * 0.015;
+                    const bhtn = luongDongBH * 0.01;
+                    const tongBaoHiem = bhxh + bhyt + bhtn;
+
+                    // Giảm trừ gia cảnh
+                    const giamTruGiaCanh = this.salaryData.giamTruGiaCanhBanThan + this.salaryData.giamTruNguoiPhuThuoc;
+
+                    // Thu nhập tính thuế
+                    const thuNhapTinhThue = luongGross - tongBaoHiem - giamTruGiaCanh;
+
+                    // Tính thuế TNCN (Việt Nam)
+                    let thueThunhap = 0;
+                    if (thuNhapTinhThue > 0) {
+                        if (thuNhapTinhThue <= 5000000) {
+                            thueThunhap = thuNhapTinhThue * 0.05;
+                        } else if (thuNhapTinhThue <= 10000000) {
+                            thueThunhap = 5000000 * 0.05 + (thuNhapTinhThue - 5000000) * 0.1;
+                        } else if (thuNhapTinhThue <= 18000000) {
+                            thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + (thuNhapTinhThue - 10000000) * 0.15;
+                        } else if (thuNhapTinhThue <= 32000000) {
+                            thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + 8000000 * 0.15 + (thuNhapTinhThue - 18000000) * 0.2;
+                        } else if (thuNhapTinhThue <= 52000000) {
+                            thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + 8000000 * 0.15 + 14000000 * 0.2 + (thuNhapTinhThue - 32000000) * 0.25;
+                        } else if (thuNhapTinhThue <= 80000000) {
+                            thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + 8000000 * 0.15 + 14000000 * 0.2 + 20000000 * 0.25 + (thuNhapTinhThue - 52000000) * 0.3;
+                        } else {
+                            thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + 8000000 * 0.15 + 14000000 * 0.2 + 20000000 * 0.25 + 28000000 * 0.3 + (thuNhapTinhThue - 80000000) * 0.35;
+                        }
+                    }
+
+                    const luongNet = luongGross - tongBaoHiem - thueThunhap;
+
+                    this.result = {
+                        show: true,
+                        type: 'gross',
+                        luongGross,
+                        luongNet,
+                        bhxh: Math.round(bhxh),
+                        bhyt: Math.round(bhyt),
+                        bhtn: Math.round(bhtn),
+                        tongBaoHiem: Math.round(tongBaoHiem),
+                        giamTruGiaCanh,
+                        thuNhapTinhThue: Math.round(thuNhapTinhThue),
+                        thueThunhap: Math.round(thueThunhap)
+                    };
+                },
+                netToGross() {
+                    const luongNet = this.getActualValue('luong');
+                    
+                    if (luongNet <= 0) {
+                        alert('Vui lòng nhập lương Net!');
+                        return;
+                    }
+
+                    // Tính lương Gross từ Net (phức tạp hơn, cần dùng lặp)
+                    let luongGross = luongNet / 0.8; // Ước tính ban đầu
+
+                    // Lặp để tìm giá trị chính xác
+                    for (let i = 0; i < 10; i++) {
+                        let luongDongBH = luongGross;
+                        if (this.formData.dongBaoHiem === 'khac') {
+                            luongDongBH = this.getActualValue('luongDongBaoHiem');
+                        }
+
+                        const bhxh = luongDongBH * 0.08;
+                        const bhyt = luongDongBH * 0.015;
+                        const bhtn = luongDongBH * 0.01;
+                        const tongBaoHiem = bhxh + bhyt + bhtn;
+
+                        const giamTruGiaCanh = this.salaryData.giamTruGiaCanhBanThan + this.salaryData.giamTruNguoiPhuThuoc;
+                        const thuNhapTinhThue = luongGross - tongBaoHiem - giamTruGiaCanh;
+
+                        let thueThunhap = 0;
+                        if (thuNhapTinhThue > 0) {
+                            if (thuNhapTinhThue <= 5000000) {
+                                thueThunhap = thuNhapTinhThue * 0.05;
+                            } else if (thuNhapTinhThue <= 10000000) {
+                                thueThunhap = 5000000 * 0.05 + (thuNhapTinhThue - 5000000) * 0.1;
+                            } else if (thuNhapTinhThue <= 18000000) {
+                                thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + (thuNhapTinhThue - 10000000) * 0.15;
+                            } else if (thuNhapTinhThue <= 32000000) {
+                                thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + 8000000 * 0.15 + (thuNhapTinhThue - 18000000) * 0.2;
+                            } else if (thuNhapTinhThue <= 52000000) {
+                                thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + 8000000 * 0.15 + 14000000 * 0.2 + (thuNhapTinhThue - 32000000) * 0.25;
+                            } else if (thuNhapTinhThue <= 80000000) {
+                                thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + 8000000 * 0.15 + 14000000 * 0.2 + 20000000 * 0.25 + (thuNhapTinhThue - 52000000) * 0.3;
+                            } else {
+                                thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + 8000000 * 0.15 + 14000000 * 0.2 + 20000000 * 0.25 + 28000000 * 0.3 + (thuNhapTinhThue - 80000000) * 0.35;
+                            }
+                        }
+
+                        const luongNetTinh = luongGross - tongBaoHiem - thueThunhap;
+                        const diff = Math.abs(luongNetTinh - luongNet);
+
+                        if (diff < 100) break;
+                        
+                        luongGross += (luongNet - luongNetTinh) / 0.85;
+                    }
+
+                    // Tính lại kết quả chính xác
+                    let luongDongBH = luongGross;
+                    if (this.formData.dongBaoHiem === 'khac') {
+                        luongDongBH = this.getActualValue('luongDongBaoHiem');
+                    }
+
+                    const bhxh = luongDongBH * 0.08;
+                    const bhyt = luongDongBH * 0.015;
+                    const bhtn = luongDongBH * 0.01;
+                    const tongBaoHiem = bhxh + bhyt + bhtn;
+
+                    const giamTruGiaCanh = this.salaryData.giamTruGiaCanhBanThan + this.salaryData.giamTruNguoiPhuThuoc;
+                    const thuNhapTinhThue = luongGross - tongBaoHiem - giamTruGiaCanh;
+
+                    let thueThunhap = 0;
+                    if (thuNhapTinhThue > 0) {
+                        if (thuNhapTinhThue <= 5000000) {
+                            thueThunhap = thuNhapTinhThue * 0.05;
+                        } else if (thuNhapTinhThue <= 10000000) {
+                            thueThunhap = 5000000 * 0.05 + (thuNhapTinhThue - 5000000) * 0.1;
+                        } else if (thuNhapTinhThue <= 18000000) {
+                            thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + (thuNhapTinhThue - 10000000) * 0.15;
+                        } else if (thuNhapTinhThue <= 32000000) {
+                            thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + 8000000 * 0.15 + (thuNhapTinhThue - 18000000) * 0.2;
+                        } else if (thuNhapTinhThue <= 52000000) {
+                            thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + 8000000 * 0.15 + 14000000 * 0.2 + (thuNhapTinhThue - 32000000) * 0.25;
+                        } else if (thuNhapTinhThue <= 80000000) {
+                            thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + 8000000 * 0.15 + 14000000 * 0.2 + 20000000 * 0.25 + (thuNhapTinhThue - 52000000) * 0.3;
+                        } else {
+                            thueThunhap = 5000000 * 0.05 + 5000000 * 0.1 + 8000000 * 0.15 + 14000000 * 0.2 + 20000000 * 0.25 + 28000000 * 0.3 + (thuNhapTinhThue - 80000000) * 0.35;
+                        }
+                    }
+
+                    this.result = {
+                        show: true,
+                        type: 'net',
+                        luongGross: Math.round(luongGross),
+                        luongNet,
+                        bhxh: Math.round(bhxh),
+                        bhyt: Math.round(bhyt),
+                        bhtn: Math.round(bhtn),
+                        tongBaoHiem: Math.round(tongBaoHiem),
+                        giamTruGiaCanh,
+                        thuNhapTinhThue: Math.round(thuNhapTinhThue),
+                        thueThunhap: Math.round(thueThunhap)
+                    };
+                },
+                showVungInfo() {
+                    alert('Vùng I: TP Hồ Chí Minh, Hà Nội, Đà Nẵng\nVùng II: Các thành phố lớn khác\nVùng III: Thành phố tỉnh\nVùng IV: Khu vực nông thôn');
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính Lãi Suất - YUDA Bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo"><i class="fa-solid fa-landmark"></i> Y U D A BANKING</div>
+        <button onclick="dangXuat()" class="btn-outline">Đăng xuất</button>
+    </header>
+
+    <main class="container">
+        <div class="calc-grid">
+            <section class="panel input-panel">
+                <h3><i class="fa-solid fa-calculator"></i> Bảng tính vay vốn</h3>
+                
+                <div class="field">
+                    <label>Giá trị bất động sản (VNĐ)</label>
+                    <input type="number" id="giaTriTaiSan" value="1000000000" oninput="capNhatSoTienVay()">
+                </div>
+
+                <div class="field">
+                    <label>Tỷ lệ vay: <span id="labelTyLe" class="highlight">70</span>%</label>
+                    <input type="range" id="sliderTyLe" min="10" max="100" step="5" value="70" oninput="capNhatSoTienVay()">
+                </div>
+
+                <div class="field loan-preview">
+                    <label>Số tiền vay dự kiến:</label>
+                    <h2 id="displaySoTienVay">700,000,000 VNĐ</h2>
+                    <input type="hidden" id="soTienVay" value="700000000">
+                </div>
+
+                <div class="field">
+                    <label>Thời gian vay (Tháng)</label>
+                    <input type="number" id="thoiGianVay" value="60">
+                </div>
+
+                <div class="field">
+                    <label>Lãi suất (%/năm)</label>
+                    <input type="number" id="laiSuat" value="10">
+                </div>
+
+                <div class="field">
+                    <label>Ngày giải ngân</label>
+                    <input type="date" id="ngayGiaiNgan">
+                </div>
+
+                <div class="field">
+                    <label>Hình thức trả lãi</label>
+                    <select id="hinhThuc">
+                        <option value="giamDan">Dư nợ giảm dần</option>
+                        <option value="deu">Dư nợ đều (Góp đều)</option>
+                    </select>
+                </div>
+
+                <button onclick="tinhToan()" class="btn-primary">TÍNH TOÁN NGAY</button>
+            </section>
+
+            <section class="panel result-panel">
+                <div class="summary-box">
+                    <div class="sum-card">
+                        <small>Tổng lãi phải trả</small>
+                        <h2 id="summaryLai">0 VNĐ</h2>
+                    </div>
+                    <div class="sum-card">
+                        <small>Tổng gốc + lãi</small>
+                        <h2 id="summaryTong">0 VNĐ</h2>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kỳ trả nợ</th>
+                                <th>Tiền gốc</th>
+                                <th>Tiền lãi</th>
+                                <th>Tổng trả</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

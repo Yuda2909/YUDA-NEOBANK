@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới Thiệu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #667eea, #764ba2, #FF6B6B, #4ECDC4, #FFA07A, #667eea);
+            background-size: 300% 300%;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.3);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .feature-box {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .feature-box h3 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        button {
+            background-color: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #764ba2;
+        }
+
+        footer {
+            background-color: rgba(0, 0, 0, 0.3);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📖 Giới Thiệu</h1>
+        <p>Tìm hiểu thêm về trang web và những tính năng của nó</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Trang Chủ</a>
+        <a href="gioi-thieu.html">Giới Thiệu</a>
+        <a href="game.html">Game</a>
+    </nav>
+
+    <div class="container">
+        <h1>👋 Chào Mừng Bạn Đến Với Giới Thiệu</h1>
+        
+        <p>
+            Đây là trang giới thiệu của trang web cơ bản được tạo bằng các công nghệ web hiện đại như HTML, CSS và JavaScript. 
+            Trang web này được thiết kế để cung cấp trải nghiệm người dùng tuyệt vời với giao diện đẹp mắt và các tính năng tương tác.
+        </p>
+
+        <h2>🎯 Mục Đích Của Trang Web</h2>
+        <p>
+            Trang web này được tạo ra với mục đích học tập và thực hành các kỹ năng phát triển web. 
+            Nó thể hiện cách sử dụng HTML cho cấu trúc, CSS cho thiết kế, và JavaScript cho các tính năng tương tác.
+        </p>
+
+        <h2>✨ Những Tính Năng Chính</h2>
+        
+        <div class="feature-box">
+            <h3>🎨 Giao Diện Hiện Đại</h3>
+            <p>Trang web sử dụng gradient màu sắc và thiết kế flat modern, mang lại trải nghiệm thị giác tuyệt vời.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>⚡ Tương Tác Động</h3>
+            <p>Các nút bấm và tính năng JavaScript cho phép người dùng tương tác với trang web một cách vui vẻ.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>📱 Responsive Design</h3>
+            <p>Trang web được thiết kế để hoạt động tốt trên tất cả các kích thước màn hình - từ điện thoại đến máy tính.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>🚀 Dễ Sử Dụng</h3>
+            <p>Giao diện trực quan và dễ hiểu giúp bất kỳ ai cũng có thể sử dụng trang web mà không gặp khó khăn.</p>
+        </div>
+
+        <h2>💻 Công Nghệ Sử Dụng</h2>
+        <p>
+            <strong>HTML5:</strong> Cung cấp cấu trúc và ngữ nghĩa cho trang web.<br>
+            <strong>CSS3:</strong> Tạo ra thiết kế đẹp mắt với gradient, animation và responsive layout.<br>
+            <strong>JavaScript:</strong> Thêm các tính năng tương tác như thay đổi màu nền và hiển thị thông báo.
+        </p>
+
+        <h2>🎓 Mục Tiêu Học Tập</h2>
+        <p>
+            Thông qua trang web này, bạn có thể học được cách:
+        </p>
+        <ul style="margin-left: 20px; color: #666; line-height: 1.8;">
+            <li>Cấu trúc một trang web HTML cơ bản</li>
+            <li>Sử dụng CSS để tạo giao diện đẹp và responsive</li>
+            <li>Viết JavaScript để thêm tính năng tương tác</li>
+            <li>Liên kết giữa các trang web khác nhau</li>
+            <li>Tổ chức mã code một cách sạch sẽ và chuyên nghiệp</li>
+        </ul>
+
+        <button onclick="goHome()">← Quay Lại Trang Chủ</button>
+        
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Trang Web Cơ Bản. Bảo lưu mọi quyền.</p>
+    </footer>
+
+    <script>
+        function goHome() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
